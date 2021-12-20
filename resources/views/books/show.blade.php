@@ -25,5 +25,17 @@
                 {{ $book->pages }}
             </div>
         </div>
+        <div class="col-xs-12 col-sm-12 col-md-12">
+            <div class="form-group">
+                <strong>Files</strong>
+                <div id = 'files'>
+                    @foreach($book->images as $image)
+                        <img src="/storage{{$image->thumbnail_path}}">
+                    @endforeach
+                </div>
+            </div>
+        </div>
     </div>
+
+
 @endsection

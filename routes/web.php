@@ -1,4 +1,8 @@
 <?php
+
+use App\Http\Controllers\AuthorController;
+use App\Http\Controllers\BookController;
+use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -12,8 +16,16 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-use App\Http\Controllers\BookController;
-use App\Http\Controllers\AuthorController;
+Route::get('/', function () {
+    return view('welcome');
+});
 
-Route::resource('books', BookController::class);
-Route::resource('authors', AuthorController::class);
+Route::resource('/', Controller::class);
+Route::resource('books', BookController::class)->middleware('auth');
+Route::resource('authors', AuthorController::class)->middleware('auth');
+
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth'])->name('dashboard');
+
+require __DIR__.'/auth.php';

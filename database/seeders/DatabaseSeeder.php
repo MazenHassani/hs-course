@@ -13,6 +13,8 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        // \App\Models\User::factory(10)->create();
+         \App\Models\User::factory(10)->create();
+         \App\Models\Author::factory(15)->create();
+         \App\Models\Book::factory(20)->has(\App\Models\Image::factory()->count(5))->create();
     }
 }

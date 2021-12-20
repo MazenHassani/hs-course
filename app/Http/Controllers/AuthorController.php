@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Author;
 use App\Models\Book;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class AuthorController extends Controller
 {
@@ -45,6 +46,7 @@ class AuthorController extends Controller
         $request->validate([
             'name' => 'required'
         ]);
+        $request->merge(['user_id'=>auth()->id()]);
         Author::create($request->all());
 
         return redirect()->route('authors.index')
@@ -72,6 +74,9 @@ class AuthorController extends Controller
     public function edit(Author $author)
     {
         //
+        if (! Gate::allows('update-author', $author)) {
+            abort(403);
+        }
         return view('authors.edit',compact('author'));
     }
 
@@ -84,6 +89,9 @@ class AuthorController extends Controller
      */
     public function update(Request $request, Author $author)
     {
+        if (! Gate::allows('update-author', $author)) {
+            abort(403);
+        }
         //
         $request->validate([
             'name' => 'required'
@@ -104,6 +112,9 @@ class AuthorController extends Controller
     public function destroy(Author $author)
     {
         //
+        if (! Gate::allows('update-author', $author)) {
+            abort(403);
+        }
         $author->delete();
 
         return redirect()->route('authors.index')

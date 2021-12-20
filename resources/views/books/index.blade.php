@@ -20,14 +20,15 @@
 
     <table class="table table-bordered">
         <tr>
-            <th>ID</th>
+            <th>Cover</th>
             <th>Name</th>
             <th>Pages</th>
             <th width="280px">Action</th>
         </tr>
         @foreach ($books as $book)
             <tr>
-                <td>{{ ++$i }}</td>
+                <td><img src="/storage{{ $book->images[0]->thumbnail_path }}" alt={{ $book->images[0]->description }}></td>
+{{--                {{ dd ( "/storage/".$book->images[0]->thumbnail_path ) }}--}}
                 <td>{{ $book->name }}</td>
                 <td>{{ $book->pages }}</td>
                 <td>
